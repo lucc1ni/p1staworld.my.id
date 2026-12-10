@@ -1,0 +1,16 @@
+# Link-in-bio static site (p1staworld)
+- Website statis: index.html, style.css, script.js (jam #clock), audio.js (backsound via BGM_CONFIG). Tanpa framework/dependensi.
+- Runtime: Bun (ghcr.io/parkervcp/yolks:bun_latest). Startup menjalankan `bun run {{MAIN_FILE}}`, MAIN_FILE = index.js.
+- index.js adalah server Bun.serve kecil yang melayani file statis di 0.0.0.0 pada env PORT / SERVER_PORT (port 10423).
+- Gaya sekarang: estetik film, palet diambil dari foto profil (slate #264156, krem #d8c09c, cokelat #3c2d27). Font Playfair Display italic + DM Sans. Ada grain dan cahaya bergerak.
+- Foto profil: img/0d777449bba017aed0c4800a67d06343.jpg (dipakai di .avatar img).
+- Link: Instagram, Facebook, Threads, Email. WhatsApp sudah dihapus atas permintaan pengguna.
+- Backsound: taruh backsound.mp3 di folder utama. Belum diupload pengguna per sesi terakhir.
+- Ganti isi profil di index.html, warna di :root style.css.
+- Galeri otomatis: `python3 fetch_galeri.py` mengunduh lukisan/ukiran domain publik atau CC0 dari Wikimedia Commons ke `galeri-auto/` (+ `manifest.json`) dan menulis ulang figure di index.html di antara penanda GALERI-AUTO:START dan END. Folder `paint/` (foto manual) tidak diubah. Sumber Met dan Art Institute Chicago tidak bisa dipakai dari panel.
+- Galeri pakai gaya vintage (sepia, grain, kertas tua, vinyet) hanya untuk `.gallery`. Situs utama tetap hitam. Gaya pixel sudah tidak dipakai.
+- Domain: p1staworld.my.id (id 163) aktif, HTTPS otomatis, ke port 10423. Trusted proxy app: 172.17.0.1. DNS di idwebhost: A ke 163.52.135.176, TXT _kiospanel untuk verifikasi. Record MX lama sempat terhapus, belum dikembalikan (nilai belum diketahui, minta ke CS idwebhost).
+- Fitur arsip puisi dan dinding tamu sudah dihapus atas permintaan pengguna. Tidak ada file puisi.* atau dinding* lagi.
+- Tombol sosmed: teks keterangan (<small>) sudah dihapus, hanya nama platform yang tampil. Bio "Selamat datang!" juga dihapus. Galeri: figure flex min(82%, 340px).
+- Efek balik kartu galeri: gallery-flip.js (pengaturan di FLIP_CONFIG: durasi, sudut, kurva, teks kosong). Klik foto membalik kartu dan menampilkan <figcaption> di belakang. JS membungkus img dan figcaption saat runtime, markup figure tetap.
+- fetch_deskripsi.py membuat galeri-deskripsi.json (56 dari 85 foto) dan memasang figcaption ke index.html. Terkena limit harian Groq (200k TPD). Jalankan lagi nanti. Caption masih belum dipasang ke halaman.
