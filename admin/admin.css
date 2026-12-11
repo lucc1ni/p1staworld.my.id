@@ -1,0 +1,62 @@
+/* Tampilan dashboard admin. Sederhana dan gelap, tidak ikut gaya website. */
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px 80px;
+  background: #0d0d0d;
+  color: #e9dcc2;
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 10px; letter-spacing: .04em; }
+.box {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.login { max-width: 360px; margin: 12vh auto 0; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.hint { margin: 0 0 12px; color: #8c8273; font-size: 12px; }
+.stack { display: grid; gap: 10px; }
+label { display: grid; gap: 4px; font-size: 12px; color: #b9ab92; }
+input, textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #0d0d0d;
+  color: #f1e6d2;
+  font: inherit;
+}
+textarea { min-height: 54px; resize: vertical; }
+button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #e9dcc2;
+  color: #0d0d0d;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: #e9dcc2; border: 1px solid #444; }
+button.danger { background: #3a1f1f; color: #f0b8b8; }
+button:disabled { opacity: .5; cursor: wait; }
+.upload { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 14px; }
+.upload input[type="file"] { padding: 7px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.card { background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 8px; padding: 8px; display: grid; gap: 8px; }
+.card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: #111; }
+.savebar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; gap: 12px; align-items: center; justify-content: center;
+  padding: 12px; background: rgb(13 13 13 / 94%); border-top: 1px solid #2a2a2a;
+}
+.msg { margin: 0; font-size: 13px; color: #f0b8b8; }
+.msg[data-ok="1"] { color: #b8e0b0; }
+@media (max-width: 560px) { .upload { grid-template-columns: 1fr; } }

@@ -58,6 +58,10 @@
   }
 
   document.querySelectorAll(FLIP_CONFIG.selector).forEach(siapkan);
+  // Foto yang ditambahkan dari dashboard admin (site-data.js)
+  document.addEventListener('gallery:updated', function () {
+    document.querySelectorAll(FLIP_CONFIG.selector).forEach(siapkan);
+  });
 
   document.addEventListener('click', function (e) {
     const figure = e.target.closest(FLIP_CONFIG.selector);

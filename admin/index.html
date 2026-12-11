@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main id="login" hidden>
+    <form id="login-form" class="box login">
+      <h1>Masuk admin</h1>
+      <label>User <input name="user" autocomplete="username" required></label>
+      <label>Password <input name="pass" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Masuk</button>
+      <p id="login-msg" class="msg" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="dash" hidden>
+    <header class="top">
+      <h1>Dashboard</h1>
+      <button id="logout" type="button" class="ghost">Keluar</button>
+    </header>
+
+    <section class="box">
+      <h2>Tautan sosial</h2>
+      <p class="hint">Kosongkan kalau mau memakai tautan bawaan di index.html.</p>
+      <form id="links-form" class="stack">
+        <label>Instagram <input name="instagram" placeholder="https://..."></label>
+        <label>Facebook <input name="facebook" placeholder="https://..."></label>
+        <label>Threads <input name="threads" placeholder="https://..."></label>
+        <label>Email <input name="email" placeholder="mailto:nama@email.com"></label>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>Galeri</h2>
+      <form id="upload-form" class="upload">
+        <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        <input name="caption" placeholder="Deskripsi (opsional)" maxlength="300">
+        <button type="submit">Unggah foto</button>
+      </form>
+      <div id="grid" class="grid"></div>
+      <p class="hint">Foto yang kamu unggah tampil setelah foto bawaan galeri.</p>
+    </section>
+
+    <div class="savebar">
+      <button id="save" type="button">Simpan perubahan</button>
+      <p id="msg" class="msg" role="status"></p>
+    </div>
+  </main>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

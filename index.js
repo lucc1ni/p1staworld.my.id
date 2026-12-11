@@ -1,5 +1,7 @@
 // Server statis sederhana untuk website link-in-bio.
 // Melayani file di folder ini pada 0.0.0.0 dan port dari env PORT / SERVER_PORT.
+// /admin ditangani admin-server.js. File rahasia dan file server tidak pernah dilayani.
+import { adminHandler } from "./admin-server.js";
 const root = import.meta.dir;
 const port = Number(process.env.PORT || process.env.SERVER_PORT || 3000);
 
@@ -26,9 +28,16 @@ Bun.serve({
   hostname: "0.0.0.0",
   port,
   async fetch(req) {
+    const admin = await adminHandler(req);
+    if (admin) return admin;
+
     const url = new URL(req.url);
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith("/")) pathname += "index.html";
+    // Blokir file tersembunyi (.env, .git) dan file server
+    if (/(^|\/)\./.test(pathname) || /^\/(index|admin-server)\.js$/.test(pathname)) {
+      return new Response("Not Found", { status: 404 });
+    }
 
     const filePath = `${root}${pathname}`;
     // Cegah akses di luar folder project
