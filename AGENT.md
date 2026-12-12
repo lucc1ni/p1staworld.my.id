@@ -1,19 +1,32 @@
 # Link-in-bio static site (p1staworld)
-- Website statis: index.html, style.css, script.js (jam #clock), audio.js (backsound via BGM_CONFIG). Tanpa framework/dependensi.
-- Runtime: Bun (ghcr.io/parkervcp/yolks:bun_latest). Startup menjalankan `bun run {{MAIN_FILE}}`, MAIN_FILE = index.js.
-- index.js adalah server Bun.serve kecil yang melayani file statis di 0.0.0.0 pada env PORT / SERVER_PORT (port 10423).
-- Gaya sekarang: estetik film, palet diambil dari foto profil (slate #264156, krem #d8c09c, cokelat #3c2d27). Font Playfair Display italic + DM Sans. Ada grain dan cahaya bergerak.
-- Foto profil: img/0d777449bba017aed0c4800a67d06343.jpg (dipakai di .avatar img).
-- Link: Instagram, Facebook, Threads, Email. WhatsApp sudah dihapus atas permintaan pengguna.
-- Backsound: taruh backsound.mp3 di folder utama. Belum diupload pengguna per sesi terakhir.
-- Ganti isi profil di index.html, warna di :root style.css.
-- Galeri otomatis: `python3 fetch_galeri.py` mengunduh lukisan/ukiran domain publik atau CC0 dari Wikimedia Commons ke `galeri-auto/` (+ `manifest.json`) dan menulis ulang figure di index.html di antara penanda GALERI-AUTO:START dan END. Folder `paint/` (foto manual) tidak diubah. Sumber Met dan Art Institute Chicago tidak bisa dipakai dari panel.
-- Galeri pakai gaya vintage (sepia, grain, kertas tua, vinyet) hanya untuk `.gallery`. Situs utama tetap hitam. Gaya pixel sudah tidak dipakai.
-- Domain: p1staworld.my.id (id 163) aktif, HTTPS otomatis, ke port 10423. Trusted proxy app: 172.17.0.1. DNS di idwebhost: A ke 163.52.135.176, TXT _kiospanel untuk verifikasi. Record MX lama sempat terhapus, belum dikembalikan (nilai belum diketahui, minta ke CS idwebhost).
-- Fitur arsip puisi dan dinding tamu sudah dihapus atas permintaan pengguna. Tidak ada file puisi.* atau dinding* lagi.
-- Tombol sosmed: teks keterangan (<small>) sudah dihapus, hanya nama platform yang tampil. Bio "Selamat datang!" juga dihapus. Galeri: figure flex min(82%, 340px).
-- Efek balik kartu galeri: gallery-flip.js (pengaturan di FLIP_CONFIG: durasi, sudut, kurva, teks kosong). Klik foto membalik kartu dan menampilkan <figcaption> di belakang. JS membungkus img dan figcaption saat runtime, markup figure tetap.
-- fetch_deskripsi.py membuat galeri-deskripsi.json (56 dari 85 foto) dan memasang figcaption ke index.html. Terkena limit harian Groq (200k TPD). Jalankan lagi nanti. Caption masih belum dipasang ke halaman.
-- Panel admin: /admin (halaman admin/index.html, admin.js, admin.css). Login dengan ADMIN_USER dan ADMIN_PASSWORD di .env (Bun memuatnya otomatis). Logika server di admin-server.js (CONFIG di atas: sesi 12 jam, kunci 15 menit setelah 5 salah, maks upload 8 MB). API: /admin/api/login, logout, me, site (GET/PUT), upload (POST), delete (POST). Semua selain login butuh cookie admin_session.
-- Data website: data/site.json (links sosial dan gallery). Foto unggahan disimpan di galeri-user/. site-data.js mengisi href tautan dan menambah figure galeri dari site.json, lalu memicu event gallery:updated supaya gallery-flip.js memasang efek balik.
-- index.js memblokir file tersembunyi (.env, .git) dan index.js/admin-server.js (sebelumnya .env bisa dibuka lewat URL).
+- Website statis: index.html, style.css, script.js (jam #clock), audio.js (BGM_CONFIG). Tanpa framework/dependensi npm.
+- Runtime: Bun (ghcr.io/parkervcp/yolks:bun_latest). Startup `bun run {{MAIN_FILE}}`, MAIN_FILE = index.js. Tidak ada node/npm/pip3/wget. Ada python3, git, curl, ffmpeg, zip, unzip.
+- index.js: Bun.serve di 0.0.0.0, port env PORT/SERVER_PORT (10423). Di awal fetch memanggil adminHandler dari admin-server.js. Memblokir dotfile (.env, .git), /index.js, /admin-server.js, /admin-media.js, /data/log.json, /data/stats.json, /data/tmp/.
+- Gaya: estetik film, palet dari foto profil (slate #264156, krem #d8c09c, cokelat #3c2d27). Playfair Display italic + DM Sans. Situs utama hitam; galeri vintage (hanya .gallery). Warna di :root style.css.
+- Foto profil: img/0d777449bba017aed0c4800a67d06343.jpg. Backsound: backsound.mp3 di folder utama (belum diupload).
+- Link: Instagram, Facebook, Threads, Email (WhatsApp sudah dihapus).
+- Efek balik kartu: gallery-flip.js (FLIP_CONFIG). Klik foto membalik dan menampilkan figcaption.
+- Galeri otomatis: `python3 fetch_galeri.py` mengisi galeri-auto/ dan menulis ulang figure di antara GALERI-AUTO:START/END di index.html. paint/ (foto manual) jangan diubah.
+- fetch_deskripsi.py: caption Groq ke galeri-deskripsi.json (56 dari 85 foto). Limit harian Groq habis, jalankan lagi nanti. Caption belum dipasang ke halaman.
+- Domain: p1staworld.my.id (id 163), HTTPS otomatis ke port 10423. DNS idwebhost masih A ke 163.52.135.176 (IP lama). Record MX terhapus, minta nilai ke CS idwebhost.
+
+## Panel admin (/admin)
+- Login: ADMIN_USER dan ADMIN_PASSWORD di .env (Bun memuatnya). Sesi di memori, 720 menit. Kunci 15 menit setelah 5 salah (global).
+- admin-server.js: CONFIG di atas file (sesi, kunci, maks upload mentah 100 MB, folder, file data, logMaks 200, statsHari 90). Fungsi: login, logout, simpanSite, unggah, hapusFoto, backup, catat, bacaSite, daftarBawaan, catatStat.
+- API: POST login, logout; GET me; GET/PUT site; POST upload; POST delete; GET backup (zip); GET stats; GET log. Semua selain login butuh cookie admin_session.
+- Publik: POST /stat/kunjungan (sekali per tab, sessionStorage), POST /stat/klik body {tautan} (instagram/facebook/threads/email). Disimpan per hari di data/stats.json.
+- admin-media.js: MEDIA_CONFIG (batas 1 MB). Foto ke WEBP bertahap. Video ke MP4 H.264, bitrate dihitung dari durasi (ffprobe/ffmpeg). Video terlalu panjang diminta dipotong.
+- admin/index.html, admin.js, admin.css: unggah foto dan video, deskripsi, tampil/draft, jadwal tayang (datetime-local), hapus (hanya unggahan), foto bawaan (sembunyikan atau jadwal), tautan sosial, statistik 7 hari, riwayat aksi, unduh backup.
+
+## Data
+- data/site.json: links, gallery[{file, caption, tayang, mulai}], videos[], bawaan{ "path img": {tayang, mulai} }. mulai kosong = langsung tayang.
+- Foto unggahan: galeri-user/. Video: media-user/. Riwayat: data/log.json. Statistik: data/stats.json. Sementara: data/tmp/ (dibersihkan otomatis).
+- Foto bawaan (figure di index.html) tidak dihapus dari file, hanya disembunyikan atau dijadwalkan lewat bawaan. Daftarnya dibaca dari <div class="gallery"> (daftarBawaan).
+- site-data.js: isi href tautan, tampilkan galeri dan video yang aktif, sembunyikan bawaan, catat kunjungan dan klik. Memicu gallery:updated untuk gallery-flip.js.
+
+## Status uji
+- Syntax OK (bun build), restart OK. Endpoint publik /stat/* merespons 204, data/stats.json tertulis. /admin/api/* tanpa login 401. data/log.json dan stats.json 404 dari publik.
+- BELUM TERUJI: login dengan kredensial asli, unggah di browser, tampilan dan animasi, kompresi video nyata (tes 1080p 20 detik exit 137, kemungkinan RAM 1 GB).
+
+## Belum dibuat
+- Pratinjau sebelum tayang, ganti password dari dashboard, daftar dan putus sesi, cek foto dan tautan tak terpakai, pantau RAM/CPU/storage dari dashboard.

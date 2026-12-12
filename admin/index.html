@@ -21,7 +21,10 @@
   <main id="dash" hidden>
     <header class="top">
       <h1>Dashboard</h1>
-      <button id="logout" type="button" class="ghost">Keluar</button>
+      <div class="top-aksi">
+        <a href="/admin/api/backup" class="ghost">Unduh backup</a>
+        <button id="logout" type="button" class="ghost">Keluar</button>
+      </div>
     </header>
 
     <section class="box">
@@ -38,12 +41,29 @@
     <section class="box">
       <h2>Galeri</h2>
       <form id="upload-form" class="upload">
-        <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required>
         <input name="caption" placeholder="Deskripsi (opsional)" maxlength="300">
-        <button type="submit">Unggah foto</button>
+        <button type="submit">Unggah</button>
       </form>
       <div id="grid" class="grid"></div>
-      <p class="hint">Foto yang kamu unggah tampil setelah foto bawaan galeri.</p>
+      <p class="hint">Foto dan video di atas 1 MB otomatis dikompres. Matikan "Tampilkan" untuk menyimpan sebagai draft. Isi "Tayang mulai" untuk menjadwalkan.</p>
+    </section>
+    <section class="box">
+      <h2>Foto bawaan galeri</h2>
+      <p class="hint">Foto bawaan tidak bisa dihapus, tapi bisa disembunyikan atau dijadwalkan tayang lagi.</p>
+      <div id="bawaan" class="grid"></div>
+    </section>
+
+
+    <section class="box">
+      <h2>Statistik</h2>
+      <p class="hint">Kunjungan dihitung sekali per tab browser. Klik dihitung per tautan sosial.</p>
+      <ul id="stats" class="log"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Riwayat aksi</h2>
+      <ul id="log" class="log"></ul>
     </section>
 
     <div class="savebar">

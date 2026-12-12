@@ -372,3 +372,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.gallery .figure--video video { width: 100%; display: block; border-radius: 4px; background: #111; }

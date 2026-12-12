@@ -34,8 +34,8 @@ Bun.serve({
     const url = new URL(req.url);
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith("/")) pathname += "index.html";
-    // Blokir file tersembunyi (.env, .git) dan file server
-    if (/(^|\/)\./.test(pathname) || /^\/(index|admin-server)\.js$/.test(pathname)) {
+    // Blokir file tersembunyi (.env, .git), file server, dan data internal admin (log, file sementara)
+    if (/(^|\/)\./.test(pathname) || /^\/(index|admin-server|admin-media)\.js$/.test(pathname) || /^\/data\/(log|stats)\.json$|^\/data\/tmp\//.test(pathname)) {
       return new Response("Not Found", { status: 404 });
     }
 

@@ -1,0 +1,27 @@
+[
+  {
+    "waktu": "2026-12-11T17:15:15.565Z",
+    "aksi": "login",
+    "detail": "berhasil"
+  },
+  {
+    "waktu": "2026-12-11T17:10:06.868Z",
+    "aksi": "login",
+    "detail": "berhasil"
+  },
+  {
+    "waktu": "2026-12-11T17:10:02.733Z",
+    "aksi": "login gagal",
+    "detail": "percobaan ke-2"
+  },
+  {
+    "waktu": "2026-12-11T17:09:53.803Z",
+    "aksi": "login gagal",
+    "detail": "percobaan ke-1"
+  },
+  {
+    "waktu": "2026-12-11T17:07:17.929Z",
+    "aksi": "login",
+    "detail": "berhasil"
+  }
+]
